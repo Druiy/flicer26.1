@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flicer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f7f9; }
+        .fade-item {
+            animation: fadeUp 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .edit-name {
+            border: none; outline: none; background: transparent;
+            text-align: center; font-weight: 600;
+        }
+        :root {
+            --theme: #10B981;
+            --theme-light: #d1fae5;
+        }
+        .nav-active { color: #10B981 !important; }
+        .home-header {
+            background: linear-gradient(180deg, #10B981 0%, #ffffff 100%);
+            border-radius: 0;
+        }
+        .color-preview {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            transition: background 0.1s;
+        }
+        .tab-content { display: none; }
+        .tab-content.show { display: block; }
+        .sub-page { display: none; }
+        .sub-page.show { display: block; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+<div class="w-full min-h-screen flex flex-col">
+    <div class="w-full flex-1 max-w-5xl mx-auto bg-white shadow-lg overflow-hidden flex flex-col">
+        <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+
+            <!-- 首页 -->
+            <div id="tab-home" class="tab-content">
+                <div class="fade-item home-header p-5 min-h-[200px] flex flex-col justify-center" style="animation-delay:0.1s">
+                    <h1 class="text-[clamp(2rem,50vw,3.5rem)] font-bold text-white">Flicer</h1>
+                    <p class="mt-2 text-black">Ver26.1 · 欢迎使用</p>
+                </div>
+                <div class="mt-6 space-y-4">
+                    <a href="abb.html" class="fade-item flex items-center justify-between p-4 rounded-md bg-gray-50 hover:bg-gray-100 transition" style="animation-delay:0.12s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-md bg-emerald-100 flex items-center justify-center">
+                                <i class="fa fa-bullhorn text-emerald-600"></i>
+                            </div>
+                            <span class="text-base">版本更新说明</span>
+                        </div>
+                        <i class="fa fa-angle-right text-gray-400"></i>
+                    </a>
+                    <a href="win.html" class="fade-item flex items-center justify-between p-4 rounded-md bg-gray-50 hover:bg-gray-100 transition" style="animation-delay:0.2s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-md bg-blue-100 flex items-center justify-center">
+                                <i class="fa fa-history text-blue-600"></i>
+                            </div>
+                            <span class="text-base">各版本更新日志</span>
+                        </div>
+                        <i class="fa fa-angle-right text-gray-400"></i>
+                    </a>
+                    <a href="tg.html" class="fade-item flex items-center justify-between p-4 rounded-md bg-gray-50 hover:bg-gray-100 transition" style="animation-delay:0.4s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-md bg-amber-100 flex items-center justify-center">
+                                <i class="fa fa-star text-amber-600"></i>
+                            </div>
+                            <span class="text-base">推广</span>
+                        </div>
+                        <i class="fa fa-angle-right text-gray-400"></i>
+                    </a>
+                    <a href="thank.html" class="fade-item flex items-center justify-between p-4 rounded-md bg-gray-50 hover:bg-gray-100 transition" style="animation-delay:0.5s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-md bg-purple-100 flex items-center justify-center">
+                                <i class="fa fa-ellipsis-h text-purple-600"></i>
+                            </div>
+                            <span class="text-base">鸣谢</span>
+                        </div>
+                        <i class="fa fa-angle-right text-gray-400"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 发现 -->
+            <div id="tab-discover" class="tab-content space-y-6 mt-6">
+                <div class="fade-item text-2xl font-bold mb-2" style="animation-delay:0.1s">发现</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <a href="aigen3.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.2s">
+                        <i class="fa fa-comments text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">GLM-4-Flash</div>
+                    </a>
+                    <a href="aigen2.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.25s">
+                        <i class="fa fa-microchip text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">DeepSeek-V4</div>
+                    </a>
+                    <a href="api.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.28s">
+                        <i class="fa fa-paw text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">随机吸猫吸狗</div>
+                    </a>
+                    <a href="a1.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.3s">
+                        <i class="fa fa-random text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">随机选择器</div>
+                    </a>
+                    <a href="a2.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.35s">
+                        <i class="fa fa-exchange text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">进制转换器</div>
+                    </a>
+                    <a href="aigen.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.4s">
+                        <i class="fa fa-picture-o text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">AI图片生成2.0</div>
+                    </a>
+                    <a href="time.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.42s">
+                        <i class="fa fa-clock-o text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">倒计时</div>
+                    </a>
+                    <a href="qr.html" class="fade-item p-4 bg-gray-50 rounded-md flex flex-col items-center gap-2 hover:bg-gray-100 transition" style="animation-delay:0.46s">
+                        <i class="fa fa-cube text-xl" style="color:var(--theme)"></i>
+                        <div class="text-sm">二维码生成</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 我的 -->
+            <div id="tab-profile" class="tab-content space-y-6 mt-6">
+                <div class="fade-item flex flex-col items-center pt-4" style="animation-delay:0.1s">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-2" style="border-color:var(--theme)">
+                        <img src="https://picsum.photos/200/200?random=3" class="w-full h-full object-cover">
+                    </div>
+                    <input type="text" class="edit-name mt-4 text-xl" value="用户名" id="username">
+                    <p class="text-sm text-gray-500 mt-1">点击修改用户名</p>
+                </div>
+
+                <a href="about.html" class="fade-item flex items-center justify-between p-4 bg-gray-50 rounded-md hover:bg-gray-100 transition" style="animation-delay:0.3s">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-info-circle text-lg text-gray-500"></i>
+                        <span class="text-base">关于</span>
+                    </div>
+                    <i class="fa fa-angle-right text-gray-400"></i>
+                </a>
+
+                <div onclick="openSubPage('page-settings')" class="fade-item flex items-center justify-between p-4 bg-gray-50 rounded-md hover:bg-gray-100 transition cursor-pointer" style="animation-delay:0.4s">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-cog text-lg text-gray-500"></i>
+                        <span class="text-base">设置</span>
+                    </div>
+                    <i class="fa fa-angle-right text-gray-400"></i>
+                </div>
+            </div>
+
+            <!-- 设置子页面 -->
+            <div id="page-settings" class="sub-page space-y-6 mt-6">
+                <div class="fade-item text-2xl font-bold" style="animation-delay:0.1s">主题设置</div>
+                <div class="fade-item space-y-4" style="animation-delay:0.2s">
+                    <div class="text-lg font-medium">选择主题色</div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button onclick="setTheme('#10B981','#d1fae5')" class="w-10 h-10 rounded-full bg-emerald-500"></button>
+                        <button onclick="setTheme('#4F46E5','#EEF2FF')" class="w-10 h-10 rounded-full bg-indigo-500"></button>
+                        <button onclick="setTheme('#EF4444','#FEE2E2')" class="w-10 h-10 rounded-full bg-red-500"></button>
+                        <button onclick="setTheme('#F59E0B','#FEF3C7')" class="w-10 h-10 rounded-full bg-amber-500"></button>
+                        <button onclick="setTheme('#8B5CF6','#EDE9FE')" class="w-10 h-10 rounded-full bg-purple-500"></button>
+                        <button onclick="setTheme('#EC4899','#FCE7F3')" class="w-10 h-10 rounded-full bg-pink-500"></button>
+                        <div id="colorPreviewBall" class="color-preview"></div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button onclick="goBackNav()" class="px-4 py-2 rounded-md bg-gray-100 hover:bg-gray-200">返回</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="border-t border-gray-200 bg-white py-3">
+            <div class="max-w-xl mx-auto flex justify-around">
+                <button class="nav-btn flex flex-col items-center text-gray-400" data-tab="home">
+                    <i class="fa fa-home text-lg"></i>
+                    <span class="text-xs mt-1">首页</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center text-gray-400" data-tab="discover">
+                    <i class="fa fa-th text-lg"></i>
+                    <span class="text-xs mt-1">发现</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center text-gray-400" data-tab="profile">
+                    <i class="fa fa-user text-lg"></i>
+                    <span class="text-xs mt-1">我的</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<script>
+// 读取本地保存的导航页，没有就默认home
+let locate = localStorage.getItem('lastNavTab') || "home";
+
+// 底部导航点击：记住 + 存入本地缓存
+document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.onclick = function(){
+        // 更新当前页
+        locate = this.dataset.tab;
+        // 永久存在本地，刷新重进都不丢
+        localStorage.setItem('lastNavTab', locate);
+
+        // 导航高亮
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("nav-active"));
+        this.classList.add("nav-active");
+
+        // 切换标签
+        document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("show"));
+        document.querySelectorAll(".sub-page").forEach(s => s.classList.remove("show"));
+        document.getElementById("tab-" + locate).classList.add("show");
+    }
+});
+
+// 打开子页面
+function openSubPage(id){
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("show"));
+    document.getElementById(id).classList.add("show");
+}
+
+// 返回：回到本地记住的导航页
+function goBackNav(){
+    document.querySelectorAll(".sub-page").forEach(s => s.classList.remove("show"));
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("show"));
+    document.getElementById("tab-" + locate).classList.add("show");
+    // 同步底部高亮
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("nav-active"));
+    document.querySelector('.nav-btn[data-tab="'+locate+'"]').classList.add("nav-active");
+}
+
+// 主题
+function setTheme(color, light) {
+    document.documentElement.style.setProperty("--theme", color);
+    document.documentElement.style.setProperty("--theme-light", light);
+    localStorage.setItem("themeColor", color);
+    localStorage.setItem("themeLight", light);
+    document.getElementById("colorPreviewBall").style.background = color;
+}
+
+// 页面加载自动跳到上次记住的导航页
+window.onload = function(){
+    // 自动加载上次停留的导航页
+    document.querySelector(`.nav-btn[data-tab="${locate}"]`).click();
+
+    // 主题恢复
+    let c = localStorage.getItem("themeColor") || "#10B981";
+    setTheme(c, "#d1fae5");
+
+    // 用户名恢复
+    const nameInp = document.getElementById("username");
+    const saveName = localStorage.getItem("userName");
+    if(saveName) nameInp.value = saveName;
+    nameInp.addEventListener("blur", ()=>{
+        localStorage.setItem("userName", nameInp.value.trim() || "用户名");
+    });
+}
+</script>
+
+</body>
+</html>
